@@ -1,0 +1,56 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #1b1420; }
+body { font-family: "Trebuchet MS", "Segoe UI", sans-serif; color: #fff4dc; user-select: none; }
+#stage { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; transform-origin: 0 0; }
+#view { display: block; cursor: crosshair; }
+#ui { position: absolute; inset: 0; pointer-events: none; }
+button {
+  font: inherit; color: inherit; cursor: pointer; pointer-events: auto;
+  background: #3a2a2c; border: 2px solid #8a6a4a; border-radius: 10px;
+}
+button:hover { border-color: #ffd27a; }
+.levels { position: absolute; left: 12px; top: 10px; display: flex; gap: 6px; }
+.levels button { padding: 7px 12px; font-size: 15px; font-weight: bold; }
+.levels button.on { background: #e0882e; border-color: #ffe0a0; color: #2a1408; }
+.goal {
+  position: absolute; left: 12px; top: 54px; width: 520px; padding: 9px 14px;
+  background: rgba(32, 20, 26, 0.86); border: 2px solid #8a6a4a; border-radius: 12px;
+}
+.goal b { display: block; font-size: 22px; color: #ffd27a; }
+.goal span { font-size: 15px; }
+.meters { position: absolute; right: 12px; top: 10px; display: flex; gap: 8px; align-items: stretch; }
+.meters .box {
+  padding: 4px 14px; background: rgba(32, 20, 26, 0.86); border: 2px solid #8a6a4a;
+  border-radius: 10px; text-align: center; min-width: 96px;
+}
+.meters small { display: block; font-size: 11px; letter-spacing: 1px; color: #c9a883; }
+.meters strong { font-size: 21px; }
+.meters button { font-size: 20px; font-weight: bold; padding: 0 22px; }
+.meters button.go { background: #3f8f3a; border-color: #bdf0a0; }
+.meters button.stop { background: #b0402e; border-color: #ffc0a0; }
+.toolbar {
+  position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); display: flex; gap: 6px;
+  padding: 7px; background: rgba(32, 20, 26, 0.92); border: 2px solid #8a6a4a; border-radius: 16px;
+}
+.toolbar button { width: 96px; height: 82px; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 4px; }
+.toolbar button canvas { position: absolute; top: 6px; left: 50%; transform: translateX(-50%); }
+.toolbar button span { font-size: 14px; font-weight: bold; }
+.toolbar button i { font-style: normal; font-size: 11px; color: #ffd27a; }
+.toolbar button em { position: absolute; left: 5px; top: 3px; font-style: normal; font-size: 12px; color: #c9a883; }
+.toolbar button.on { background: #6e4524; border-color: #ffe08a; box-shadow: 0 0 14px #ffb347; }
+.toolbar button:disabled { opacity: 0.82; cursor: default; }
+.hint {
+  position: absolute; left: 50%; bottom: 108px; transform: translateX(-50%); white-space: nowrap;
+  font-size: 12px; padding: 3px 12px; border-radius: 9px; background: rgba(32, 20, 26, 0.72);
+}
+.banner {
+  position: absolute; left: 50%; top: 132px; transform: translateX(-50%); text-align: center;
+  padding: 12px 34px; border-radius: 16px; border: 3px solid #ffe08a; background: rgba(40, 22, 20, 0.93);
+  display: none; pointer-events: auto;
+}
+.banner.show { display: block; }
+.banner b { display: block; font-size: 34px; color: #ffd27a; }
+.banner span { display: block; font-size: 17px; margin-bottom: 8px; }
+.banner button { font-size: 16px; padding: 6px 16px; margin: 0 4px; }
+.banner.bad { border-color: #ff8a6a; }
+.banner.bad b { color: #ff9a7a; }
