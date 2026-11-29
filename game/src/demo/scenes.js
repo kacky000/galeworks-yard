@@ -14,6 +14,8 @@ const SCENES = {
   blast: { design: 'blast', until: 0.95, view: [21.5, 9.6, 1.22], keys: [[0.5, (game) => lightAll(game.world)]] },
   storm: { design: 'wobbly', until: 1.9, view: [16, 9.9, 1.24] },
   wagon: { design: 'wagon', until: 2.0, view: [15.6, 10.6, 1.4] },
+  // The worked bridge run to the end, so the shot holds the verdict the player earns.
+  victory: { design: 'bridge', until: 40, view: [17.5, 9.4, 1.18], toVerdict: 0.25 },
   build: { design: 'tower', until: 0, view: [16, 10.2, 1.22], ghost: { tool: 'plank', from: [14.5, 8.5], to: [16.5, 6] } },
 };
 
@@ -39,6 +41,11 @@ export function playScene(name, game, editor) {
   while (game.clock < scene.until) {
     if (keys.length && game.clock >= keys[0][0]) keys.shift()[1](game);
     game.update();
+    if (scene.toVerdict && game.result) {
+      const stop = game.clock + scene.toVerdict;
+      while (game.clock < stop) game.update();
+      break;
+    }
   }
   return true;
 }

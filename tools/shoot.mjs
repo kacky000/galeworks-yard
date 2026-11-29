@@ -9,7 +9,7 @@ const [base = 'http://localhost:8137', out = 'screenshots'] = process.argv.slice
 const chrome = process.env.CHROME ?? 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const port = 9337;
 // The first name is the cover. Extra scenes are kept here for comparing covers.
-const shots = [['1-mayhem', 'mayhem'], ['2-collapse', 'collapse'], ['3-wagon', 'wagon'], ['4-build', 'build']];
+const shots = [['1-mayhem', 'mayhem'], ['2-victory', 'victory'], ['3-collapse', 'collapse'], ['4-build', 'build']];
 
 const browser = spawn(chrome, [
   '--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${join(tmpdir(), 'galeworks-shoot')}`,
