@@ -1,7 +1,7 @@
 // Game state: which yard, the blueprint, build mode against test mode, and the verdict.
 import { LEVELS } from './challenges/levels.js';
 import { newDisasters, startStorm, tickDisasters, settleGround } from './challenges/disasters.js';
-import { buildWorld, releaseCollision } from './parts/factory.js';
+import { buildWorld, releaseCollision, canAttach } from './parts/factory.js';
 import { itemCost, totalCost } from './parts/catalog.js';
 import { armKegs, tickKegs } from './parts/explosion.js';
 import { startEngines, tickRockets } from './parts/power.js';
@@ -103,6 +103,10 @@ export class Game {
 
   add(item) {
     if (this.mode !== 'build') return false;
+    if (!canAttach(this.world, item)) {
+      this.effects.note(item.x2, item.y2, 'tie both ends to a part');
+      return false;
+    }
     if (this.spent + itemCost(item) > this.level.budget) {
       this.effects.note(item.x ?? item.x2, item.y ?? item.y2, 'over budget');
       return false;

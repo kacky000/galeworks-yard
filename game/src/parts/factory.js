@@ -120,9 +120,9 @@ function place(world, item) {
     return beam;
   }
   if (item.kind === 'rope') {
-    const a = partUnder(world, { x: item.x1, y: item.y1 }, [...HOLDERS, 'terrain', 'wheel']);
-    const b = partUnder(world, { x: item.x2, y: item.y2 }, [...HOLDERS, 'terrain', 'wheel']);
-    if (!a || !b || a === b) return null;
+    if (!canAttach(world, item)) return null;
+    const a = partUnder(world, { x: item.x1, y: item.y1 }, ROPEABLE);
+    const b = partUnder(world, { x: item.x2, y: item.y2 }, ROPEABLE);
     const line = rope(a, b, { x: item.x1, y: item.y1 }, { x: item.x2, y: item.y2 }, def.strength);
     world.joints.push(line);
     return a;
@@ -170,6 +170,16 @@ function place(world, item) {
     return balloon;
   }
   return null;
+}
+
+const ROPEABLE = [...HOLDERS, 'terrain', 'wheel'];
+
+// A rope needs a different part under each end; without that it must not be charged for.
+export function canAttach(world, item) {
+  if (item.kind !== 'rope') return true;
+  const a = partUnder(world, { x: item.x1, y: item.y1 }, ROPEABLE);
+  const b = partUnder(world, { x: item.x2, y: item.y2 }, ROPEABLE);
+  return !!a && !!b && a !== b;
 }
 
 export function buildWorld(level, items) {

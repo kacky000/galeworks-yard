@@ -14,7 +14,6 @@ export const DESIGNS = {
       span('plank', 16, 13.5, 16, 10.65),
       span('plank', 16, 13.5, 12.5, 10.65),
       span('plank', 16, 13.5, 19.5, 10.65),
-      span('rope', 8.6, 7.6, 12.5, 10.65),
     ],
   },
   tower: {
